@@ -69,10 +69,19 @@ By default, zlaunch will not persist changes in the UI (theme) or auto-create
 the config file. Create the config file manually, after that in-UI theme
 changes will be persisted.
 
+### Configuration Options
+
+- `theme` - Name of the theme to use (default: "default")
+- `window_width` - Window width in pixels (default: 600.0)
+- `window_height` - Window height in pixels (default: 400.0)
+- `hyprland_auto_blur` - Automatically apply blur layer rules on Hyprland (default: true)
+- `launch_prefix` - Prefix to prepend to all application launches, useful for session managers like `uwsm app --` (default: none)
+
 ```toml
 theme = "dracula"
 window_width = 600.0
 window_height = 400.0
+launch_prefix = "uwsm app --"
 ```
 
 ## Theming

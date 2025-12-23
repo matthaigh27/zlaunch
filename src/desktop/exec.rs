@@ -1,3 +1,4 @@
+use crate::config::config;
 use crate::desktop::entry::DesktopEntry;
 use crate::desktop::env::get_session_environment;
 use std::os::unix::process::CommandExt;
@@ -28,7 +29,13 @@ fn clean_exec_string(exec: &str) -> String {
 }
 
 fn launch_detached(exec: &str) -> anyhow::Result<()> {
-    let parts: Vec<&str> = exec.split_whitespace().collect();
+    let mut command = exec.to_string();
+
+    if let Some(prefix) = &config().launch_prefix {
+        command = format!("{} {}", prefix, command);
+    }
+
+    let parts: Vec<&str> = command.split_whitespace().collect();
     if parts.is_empty() {
         anyhow::bail!("Empty exec command");
     }
@@ -60,13 +67,19 @@ fn launch_detached(exec: &str) -> anyhow::Result<()> {
 fn launch_in_terminal(exec: &str) -> anyhow::Result<()> {
     let terminal = get_terminal()?;
 
+    let mut command = exec.to_string();
+
+    if let Some(prefix) = &config().launch_prefix {
+        command = format!("{} {}", prefix, command);
+    }
+
     // SAFETY: setsid() is async-signal-safe and creates a new session,
     // detaching the child from the parent's process group so it survives
     // when the daemon exits.
     unsafe {
         Command::new(&terminal)
             .arg("-e")
-            .arg(exec)
+            .arg(&command)
             .env_clear()
             .envs(get_session_environment().iter())
             .stdin(std::process::Stdio::null())

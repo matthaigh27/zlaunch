@@ -27,6 +27,8 @@ pub struct AppConfig {
     pub window_height: f32,
     /// Automatically apply blur layer rules on Hyprland
     pub hyprland_auto_blur: bool,
+    /// Prefix to prepend to all application launches (e.g., "uwsm app --")
+    pub launch_prefix: Option<String>,
 }
 
 impl AppConfig {
@@ -37,6 +39,7 @@ impl AppConfig {
             window_width: 600.0,
             window_height: 400.0,
             hyprland_auto_blur: true,
+            launch_prefix: None,
         }
     }
 }
@@ -48,6 +51,7 @@ impl Default for AppConfig {
             window_width: 600.0,
             window_height: 400.0,
             hyprland_auto_blur: true,
+            launch_prefix: None,
         }
     }
 }
